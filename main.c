@@ -1,15 +1,15 @@
 #include <stdio.h>
 
-int f(int a, int b)
+int calculate(int nyuuryoku1, int nyuuryoku2)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    if (nyuuryoku2 == 0 || nyuuryoku2 == nyuuryoku1) return 1;
+    return calculate(nyuuryoku1 - 1, nyuuryoku2 - 1) + calculate(nyuuryoku1 - 1, nyuuryoku2);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int shutsuryoku1, shutsuryoku2;
+    if (scanf("%d %d", &shutsuryoku1, &shutsuryoku2) != 2) return 0;
+    printf("%d\n", calculate(shutsuryoku1, shutsuryoku2));
     return 0;
 }
